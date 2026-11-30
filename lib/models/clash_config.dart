@@ -2184,7 +2184,9 @@ abstract class PatchClashConfig with _$PatchClashConfig {
     @Default(GeodataLoader.memconservative)
     @JsonKey(name: 'geodata-loader')
     GeodataLoader geodataLoader,
-    @JsonKey(name: 'global-ua') String? globalUa,
+    @Default(prizrakUserAgentMarker)
+    @JsonKey(name: 'global-ua')
+    String? globalUa,
     @Default('')
     @JsonKey(name: 'external-controller')
     String externalController,

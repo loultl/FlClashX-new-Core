@@ -936,7 +936,7 @@ _PatchClashConfig _$PatchClashConfigFromJson(Map<String, dynamic> json) =>
       geodataLoader:
           $enumDecodeNullable(_$GeodataLoaderEnumMap, json['geodata-loader']) ??
           GeodataLoader.memconservative,
-      globalUa: json['global-ua'] as String?,
+      globalUa: json['global-ua'] as String? ?? prizrakUserAgentMarker,
       externalController: json['external-controller'] as String? ?? '',
       secret: json['secret'] as String? ?? '',
       hosts:
