@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/ui/color.dart';
@@ -142,6 +143,36 @@ void main() {
       expect(headers.fullAnnouncement, long);
       expect(headers.announcement, hasLength(maxAnnouncementLength + 1));
       expect(_profile().headers.fullAnnouncement, isNull);
+    });
+  });
+
+  group('user agent header', () {
+    test('reads default and prizrak in any case', () {
+      expect(
+        const ProviderHeaders({'flclashx-ua': 'prizrak'}).userAgent,
+        ProviderUserAgent.prizrak,
+      );
+      expect(
+        const ProviderHeaders({'flclashx-ua': ' Default '}).userAgent,
+        ProviderUserAgent.defaultUa,
+      );
+      expect(
+        const ProviderHeaders({'flclashx-ua': 'PRIZRAK'}).userAgent,
+        ProviderUserAgent.prizrak,
+      );
+    });
+
+    test('leaves the setting alone for nothing or an unknown value', () {
+      expect(const ProviderHeaders({}).userAgent, isNull);
+      expect(
+        const ProviderHeaders({'flclashx-ua': 'safari'}).userAgent,
+        isNull,
+      );
+    });
+
+    test('default is the unset setting, prizrak is the marker', () {
+      expect(ProviderUserAgent.defaultUa.setting, isNull);
+      expect(ProviderUserAgent.prizrak.setting, prizrakUserAgentMarker);
     });
   });
 

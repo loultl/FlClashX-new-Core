@@ -9,6 +9,7 @@ typedef ProfileHeaderSettings = ({
   bool systemProxyAllowed,
   bool hideIp,
   bool noVibration,
+  ProviderUserAgent? userAgent,
 });
 
 ProfileHeaderSettings profileHeaderSettingsOf(Profile? profile) {
@@ -22,6 +23,7 @@ ProfileHeaderSettings profileHeaderSettingsOf(Profile? profile) {
     systemProxyAllowed: !(headers?.onlyTun ?? false),
     hideIp: headers?.hideIp ?? false,
     noVibration: headers?.noVibration ?? false,
+    userAgent: headers?.userAgent,
   );
 }
 
@@ -37,6 +39,9 @@ String _headersDigest(Map<String, String> headers) => json.encode([
 ]).toMd5();
 
 const _noGlobalField = 'special.noglobal';
+
+/// The `global-ua` setting a `flclashx-ua` header speaks for.
+const _userAgentKey = 'clash.global-ua';
 
 /// Lands once per update of, or switch to, a profile; edits in between stay.
 @Riverpod(keepAlive: true)
@@ -200,6 +205,21 @@ class ProfileHeadersAction extends _$ProfileHeadersAction {
           ),
         );
     _applyTakenAway(settings, backup);
+    final userAgent = settings.userAgent;
+    if (userAgent != null || backup.containsKey(_userAgentKey)) {
+      ref.read(patchClashConfigProvider.notifier).update((state) {
+        if (owned.contains(_userAgentKey)) {
+          backup.remove(_userAgentKey);
+          return state;
+        }
+        if (userAgent != null) {
+          backup.putIfAbsent(_userAgentKey, () => state.globalUa);
+          return state.copyWith(globalUa: userAgent.setting);
+        }
+        final saved = backup.remove(_userAgentKey);
+        return state.copyWith(globalUa: saved is String ? saved : null);
+      });
+    }
     final switches = settings.switches;
     final widgets = settings.widgets;
     ref.read(appSettingProvider.notifier).update((state) {
@@ -508,6 +528,7 @@ Set<String> _backupFieldsOf(String key) => switch (key) {
   'view.app.tabs' => {'app.tabs'},
   dashboardWidgetsSetting => {_cardsField},
   hideIpSetting || vibrationSetting => {'special.$key'},
+  _userAgentKey => {_userAgentKey},
   _ => {
     for (final MapEntry(key: flag, value: setting) in appSwitchSettings.entries)
       if (setting == key) 'switch.$flag',

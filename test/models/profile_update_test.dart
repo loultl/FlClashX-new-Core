@@ -56,6 +56,24 @@ class _Fetcher {
   }
 }
 
+/// Answers the same link in turn, for a request the panel makes twice.
+class _Answers {
+  _Answers(this.answers);
+
+  final List<Response<Uint8List>> answers;
+  final sentHeaders = <Map<String, String>>[];
+  var _next = 0;
+
+  Future<Response<Uint8List>> call(
+    String url, {
+    Duration timeout = downloadTimeoutDuration,
+    Map<String, String> headers = const {},
+  }) async {
+    sentHeaders.add(headers);
+    return answers[_next++];
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -278,6 +296,84 @@ void main() {
 
       expect(fetch.sentHeaders, [isEmpty]);
       expect(asked, isFalse);
+    });
+  });
+
+  group('user agent header', () {
+    const defaultUa = 'FlClashX/v1 core/v2 Platform/linux';
+    const prizrakUa = 'FlClashXprizrak/v1 core/v2 Platform/linux';
+    String? agentFor(ProviderUserAgent requested) =>
+        requested == ProviderUserAgent.prizrak ? prizrakUa : defaultUa;
+
+    Profile plain() => profile().copyWith(sendDeviceHeaders: false);
+
+    test('asks again with the User-Agent the panel names', () async {
+      final fetch = _Answers([
+        _answer('first', headers: {'flclashx-ua': 'prizrak'}),
+        _answer('second', headers: {'flclashx-ua': 'prizrak'}),
+      ]);
+
+      final updated = await plain().update(
+        validate: valid,
+        fetch: fetch.call,
+        currentUserAgent: defaultUa,
+        userAgentFor: agentFor,
+      );
+
+      expect(fetch.sentHeaders, [
+        isEmpty,
+        {'User-Agent': prizrakUa},
+      ]);
+      expect(await saved(updated), 'proxies: [] # second');
+      expect(updated.headers.userAgent, ProviderUserAgent.prizrak);
+    });
+
+    test('keeps the first answer when the panel names what is sent', () async {
+      final fetch = _Answers([
+        _answer('only', headers: {'flclashx-ua': 'prizrak'}),
+      ]);
+
+      final updated = await plain().update(
+        validate: valid,
+        fetch: fetch.call,
+        currentUserAgent: prizrakUa,
+        userAgentFor: agentFor,
+      );
+
+      expect(fetch.sentHeaders, [isEmpty]);
+      expect(await saved(updated), 'proxies: [] # only');
+    });
+
+    test('a stored header asks with it from the start', () async {
+      final fetch = _Answers([_answer('only')]);
+      final before = plain().copyWith(
+        providerHeaders: {'flclashx-ua': 'prizrak'},
+      );
+
+      await before.update(
+        validate: valid,
+        fetch: fetch.call,
+        currentUserAgent: defaultUa,
+        userAgentFor: agentFor,
+      );
+
+      expect(fetch.sentHeaders, [
+        {'User-Agent': prizrakUa},
+      ]);
+    });
+
+    test('a header the user may not follow asks once', () async {
+      final fetch = _Answers([
+        _answer('only', headers: {'flclashx-ua': 'prizrak'}),
+      ]);
+
+      await plain().update(
+        validate: valid,
+        fetch: fetch.call,
+        currentUserAgent: defaultUa,
+      );
+
+      expect(fetch.sentHeaders, [isEmpty]);
     });
   });
 }

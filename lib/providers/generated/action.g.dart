@@ -150,7 +150,7 @@ final class ProfileHeadersActionProvider
 }
 
 String _$profileHeadersActionHash() =>
-    r'bdddd54d08bd6c9027a473cf22c54d57b72fa0c8';
+    r'21d1caba39d0d585ed8e8be8e29afadb9f65019a';
 
 /// Lands once per update of, or switch to, a profile; edits in between stay.
 
@@ -629,7 +629,7 @@ final class ProfilesActionProvider
   }
 }
 
-String _$profilesActionHash() => r'0dc8fb2ad91cb95c61d62e4f54e1fbca71118b04';
+String _$profilesActionHash() => r'd73bbf82ce4d6a9091d21ee54f5e053c2c4f62bf';
 
 abstract class _$ProfilesAction extends $Notifier<void> {
   void build();

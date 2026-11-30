@@ -662,10 +662,23 @@ class ProfilesAction extends _$ProfilesAction {
 
   @protected
   Future<Profile> download(Profile profile, {bool Function()? isCurrent}) {
+    // A User-Agent the user took over stays theirs, whatever the panel says.
+    final owned = ref
+        .read(appSettingProvider)
+        .ownedSettings
+        .contains(clashSettingKey('global-ua'));
+    final prizrak =
+        ref.read(patchClashConfigProvider).globalUa == prizrakUserAgentMarker;
+    String userAgentOf(ProviderUserAgent requested) =>
+        requested == ProviderUserAgent.prizrak
+        ? globalState.prizrakUa
+        : globalState.ua;
     return profile.update(
       validate: (path, key) => _core.validateProfile(path, key),
       fetch: fetch,
       isCurrent: isCurrent,
+      currentUserAgent: prizrak ? globalState.prizrakUa : globalState.ua,
+      userAgentFor: owned ? null : userAgentOf,
     );
   }
 

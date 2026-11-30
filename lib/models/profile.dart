@@ -214,16 +214,29 @@ extension ProfileExtension on Profile {
 
   /// Downloads from [url], then from the panel's fallback hosts in order; a
   /// hard failure of [url] moves the profile onto the host that answered.
+  ///
+  /// A panel may answer with `flclashx-ua` for another User-Agent than the one
+  /// asked; [userAgentFor] turns it into the User-Agent to use and the link is
+  /// asked once more with it. A stored header and [currentUserAgent] keep the
+  /// second request away until the panel actually changes its mind.
   Future<Profile> update({
     required ValidateConfig validate,
     SubscriptionFetch? fetch,
     DeviceHeaders? deviceHeaders,
+    String? currentUserAgent,
+    SubscriptionUserAgent? userAgentFor,
     bool Function()? isCurrent,
   }) async {
     fetch ??= request.getFileResponseForUrl;
     final sent = sendDeviceHeaders
         ? await (deviceHeaders ?? deviceIdentity.headers)()
         : const <String, String>{};
+    final requested = headers.userAgent;
+    final wanted = requested == null ? null : userAgentFor?.call(requested);
+    final requestHeaders = wanted == null
+        ? sent
+        : {...sent, 'User-Agent': wanted};
+    final sentUserAgent = wanted ?? currentUserAgent;
     final Object firstError;
     final StackTrace firstTrace;
     try {
@@ -231,9 +244,11 @@ extension ProfileExtension on Profile {
         url,
         validate,
         fetch,
-        sent,
+        requestHeaders,
         downloadTimeoutDuration,
         isCurrent,
+        sentUserAgent: sentUserAgent,
+        userAgentFor: userAgentFor,
       );
     } on ProfileUpdateSupersededException {
       rethrow;
@@ -256,9 +271,11 @@ extension ProfileExtension on Profile {
           fallback.toString(),
           validate,
           fetch,
-          sent,
+          requestHeaders,
           fallbackTimeoutDuration,
           isCurrent,
+          sentUserAgent: sentUserAgent,
+          userAgentFor: userAgentFor,
         );
         commonPrint.log(
           'subscription served by ${fallback.host}'
@@ -285,12 +302,24 @@ extension ProfileExtension on Profile {
     SubscriptionFetch fetch,
     Map<String, String> headers,
     Duration timeout,
-    bool Function()? isCurrent,
-  ) async {
-    final response = await fetch(url, timeout: timeout, headers: headers);
+    bool Function()? isCurrent, {
+    String? sentUserAgent,
+    SubscriptionUserAgent? userAgentFor,
+  }) async {
+    var response = await fetch(url, timeout: timeout, headers: headers);
+    var providerHeaders = providerHeadersOf(response.headers.map);
+    final requested = ProviderHeaders(providerHeaders).userAgent;
+    final wanted = requested == null ? null : userAgentFor?.call(requested);
+    if (wanted != null && wanted != sentUserAgent) {
+      response = await fetch(
+        url,
+        timeout: timeout,
+        headers: {...headers, 'User-Agent': wanted},
+      );
+      providerHeaders = providerHeadersOf(response.headers.map);
+    }
     final disposition = response.headers.value('content-disposition');
     final userinfo = response.headers.value('subscription-userinfo');
-    final providerHeaders = providerHeadersOf(response.headers.map);
     return copyWith(
       label: label.takeFirstValid([
         ProviderHeaders(providerHeaders).title,
@@ -342,6 +371,10 @@ typedef SubscriptionFetch =
     });
 
 typedef DeviceHeaders = Future<Map<String, String>> Function();
+
+/// The User-Agent to send for [requested], or null when the user holds the
+/// setting and the panel's choice must not stand.
+typedef SubscriptionUserAgent = String? Function(ProviderUserAgent requested);
 
 const fallbackTimeoutDuration = Duration(seconds: 10);
 

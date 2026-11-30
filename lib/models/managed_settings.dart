@@ -84,6 +84,7 @@ const generalPageKeys = {
   'clash.socks-port',
   'clash.redir-port',
   'clash.tproxy-port',
+  'clash.global-ua',
 };
 
 const networkPageKeys = {

@@ -497,6 +497,23 @@ void main() {
       expect(restored.secret, 'abc');
     });
 
+    test('an unset User-Agent stays unset through a round-trip', () {
+      expect(const PatchClashConfig().globalUa, isNull);
+
+      final restored = roundTrip(
+        () => const PatchClashConfig().toJson(),
+        PatchClashConfig.fromJson,
+      );
+
+      expect(restored.globalUa, isNull);
+    });
+
+    test('a fresh install asks with the prizrak User-Agent', () {
+      final config = Config.realFromJson(null);
+
+      expect(config.patchClashConfig.globalUa, prizrakUserAgentMarker);
+    });
+
     test('unknown interface-name-mode falls back to clear', () {
       final restored = PatchClashConfig.fromJson({
         'interface-name-mode': 'unknown',

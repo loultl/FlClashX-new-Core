@@ -1,3 +1,4 @@
+import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
@@ -15,6 +16,7 @@ Profile _profile(
   String? widgets,
   String? special,
   String? settings,
+  String? ua,
   DateTime? updatedAt,
 }) => Profile(
   id: id,
@@ -25,6 +27,7 @@ Profile _profile(
     'flclashx-widgets': ?widgets,
     'flclashx-special': ?special,
     'flclashx-settings': ?settings,
+    'flclashx-ua': ?ua,
   },
 );
 
@@ -915,6 +918,70 @@ void main() {
 
       await select(_profile(1));
       expect(container.read(appSettingProvider).hideIp, isFalse);
+    });
+
+    test('for the user agent, and back when the header goes', () async {
+      container
+          .read(patchClashConfigProvider.notifier)
+          .update((state) => state.copyWith(globalUa: null));
+
+      await select(_profile(1, ua: 'prizrak'));
+      expect(
+        container.read(patchClashConfigProvider).globalUa,
+        prizrakUserAgentMarker,
+      );
+      expect(container.read(appSettingProvider).headerBackup, {
+        'clash.global-ua': null,
+      });
+
+      await select(_profile(2));
+      expect(container.read(patchClashConfigProvider).globalUa, isNull);
+      expect(container.read(appSettingProvider).headerBackup, isEmpty);
+    });
+
+    test('the user agent is locked while the header names it', () async {
+      await select(_profile(1, ua: 'default'));
+      expect(container.read(settingLockedProvider('clash.global-ua')), isTrue);
+
+      await select(_profile(2));
+      expect(container.read(settingLockedProvider('clash.global-ua')), isFalse);
+    });
+
+    test('the user agent taken over stays the user\'s', () async {
+      await select(_profile(1, ua: 'prizrak'));
+      final managed = container.read(managedSettingsActionProvider.notifier);
+      managed.takeOver('clash.global-ua');
+      container
+          .read(patchClashConfigProvider.notifier)
+          .update((state) => state.copyWith(globalUa: null));
+
+      await select(_profile(2));
+      expect(container.read(patchClashConfigProvider).globalUa, isNull);
+    });
+
+    test('handing the user agent back restores the header value', () async {
+      container
+          .read(patchClashConfigProvider.notifier)
+          .update((state) => state.copyWith(globalUa: null));
+      await select(_profile(1, ua: 'prizrak'));
+      final managed = container.read(managedSettingsActionProvider.notifier);
+      managed.takeOver('clash.global-ua');
+      container
+          .read(patchClashConfigProvider.notifier)
+          .update((state) => state.copyWith(globalUa: null));
+
+      // What release does for the headers, without the profile file read.
+      managed.disown('clash.global-ua');
+      container
+          .read(profileHeadersActionProvider.notifier)
+          .apply(
+            profileHeaderSettingsOf(container.read(currentProfileProvider)),
+          );
+
+      expect(
+        container.read(patchClashConfigProvider).globalUa,
+        prizrakUserAgentMarker,
+      );
     });
   });
 }

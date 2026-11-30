@@ -668,6 +668,11 @@ abstract class Config with _$Config {
       return Config(
         themeProps: defaultThemeProps,
         hotKeyActions: defaultHotKeyActions,
+        // A fresh install asks its subscriptions with the prizrak User-Agent;
+        // an explicit default choice later stays null and is not brought back.
+        patchClashConfig: defaultClashConfig.copyWith(
+          globalUa: prizrakUserAgentMarker,
+        ),
         appSettingProps: AppSettingProps(
           dashboardWidgets: platformDefaultDashboardWidgets,
         ),

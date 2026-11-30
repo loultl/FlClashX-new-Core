@@ -12,6 +12,7 @@
 | `flclashx-buytraffic` | `URL` или `URL,<процентов>` | Кнопка докупки трафика. С числом появляется, когда осталось не больше указанного процента трафика |
 | `flclashx-widgets` | имена карточек через запятую | Набор и порядок карточек обычного дашборда. На расширенный дашборд и десктопную раскладку не влияет |
 | `flclashx-background` | `URL` или `URL,<видимость 1–100>` | Картинка под всеми полноэкранными страницами, приглушённая цветом страницы. Без числа видно 8 %. Качается один раз в дисковый кэш |
+| `flclashx-ua` | `default` или `prizrak` | Просит приложение ходить за подпиской с обычным или призрачным `User-Agent`. При смене настройка переключается, и ссылка запрашивается ещё раз |
 | `flclashx-view` | `ключ:значение;...` | Внешний вид приложения и вкладки прокси |
 | `flclashx-settings` | флаги через запятую | Переключатели приложения |
 | `flclashx-special` | флаги через запятую | Особые режимы |
@@ -176,6 +177,26 @@
 { "key": "flclashx-special", "value": "noglobal,androidsecure,denywidgets" }
 ```
 
+## `flclashx-ua`
+
+Просит приложение ходить за подпиской с определённым `User-Agent`:
+
+| Значение | Что отправляется |
+|---|---|
+| `default` | Обычный `FlClashX/v<версия> core/v<mihomo> Platform/<ос>` |
+| `prizrak` | `FlClashXprizrak/v<версия> core/v<mihomo> Platform/<ос>` |
+
+Если сейчас выбрано другое значение, приложение переключает «User-Agent»
+(«Общие → Запросы и обновления») и сразу запрашивает ссылку ещё раз, уже с
+новым заголовком. Если ответ пришёл без `flclashx-ua`, ничего не меняется.
+Неизвестное значение пропускается. Пока подписка присылает заголовок, настройка
+на странице «Общие» приглушена, и её можно забрать себе, как остальные
+настройки из заголовков.
+
+```json
+{ "key": "flclashx-ua", "value": "prizrak" }
+```
+
 ## Что пользователь может забрать себе
 
 Строка настройки, которую задаёт подписка (переключатели из `flclashx-settings`,
@@ -202,6 +223,7 @@
   { "key": "flclashx-view", "value": "proxies.type:list;proxies.sort:none;proxies.layout:standard;app.board:extended;app.tabs:slide;app.glass:ultra;app.color:#007AFF;app.style:tinted;app.black:false;app.navbar:floating" },
   { "key": "flclashx-widgets", "value": "profiles,announcement,intranetIp,networkTakeover,vpnButton,currentOutbound" },
   { "key": "flclashx-background", "value": "https://assets.example.com/back.jpg,20" },
+  { "key": "flclashx-ua", "value": "prizrak" },
   { "key": "flclashx-servicename", "value": "Example VPN" },
   { "key": "flclashx-servicelogo", "value": "https://assets.example.com/logo.png" },
   { "key": "flclashx-settings", "value": "minimize, autorun, shadowstart, autostart, autoupdate" },
@@ -218,6 +240,7 @@
 flclashx-view: proxies.type:list;proxies.sort:none;proxies.layout:standard;app.board:extended;app.tabs:slide;app.glass:ultra;app.color:#007AFF;app.style:tinted;app.black:false;app.navbar:floating
 flclashx-widgets: profiles,announcement,intranetIp,networkTakeover,vpnButton,currentOutbound
 flclashx-background: https://assets.example.com/back.jpg,20
+flclashx-ua: prizrak
 flclashx-servicename: Example VPN
 flclashx-servicelogo: https://assets.example.com/logo.png
 flclashx-settings: minimize, autorun, shadowstart, autostart, autoupdate

@@ -95,6 +95,7 @@ class UaItem extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     return ConfigOptionsItem<String?>(
       title: (l) => l.userAgent,
+      managedKey: 'clash.global-ua',
       options: const [null, prizrakUserAgentMarker],
       textBuilder: (value) => value == null
           ? context.appLocalizations.defaultText

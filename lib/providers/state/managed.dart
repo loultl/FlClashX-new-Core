@@ -31,10 +31,14 @@ Set<String> managedSettings(Ref ref) {
       (profile) => profile?.headers.noVibration ?? false,
     ),
   );
+  final userAgent = ref.watch(
+    currentProfileProvider.select((profile) => profile?.headers.userAgent),
+  );
   return {
     if (switches != null) ...appSwitchSettings.values,
     if (hideIp) hideIpSetting,
     if (noVibration) vibrationSetting,
+    if (userAgent != null) clashSettingKey('global-ua'),
     ...managedViewKeysOf(view),
     ...ref.watch(managedClashKeysProvider),
   };

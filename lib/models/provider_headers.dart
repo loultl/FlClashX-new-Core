@@ -12,6 +12,26 @@ import 'profile.dart';
 
 const maxAnnouncementLength = 200;
 
+/// The User-Agent a `flclashx-ua` header asks the subscription requests to
+/// send. The app switches to it and asks the link again.
+enum ProviderUserAgent {
+  defaultUa,
+  prizrak;
+
+  /// The `global-ua` setting that puts this choice in force.
+  String? get setting => switch (this) {
+    ProviderUserAgent.defaultUa => null,
+    ProviderUserAgent.prizrak => prizrakUserAgentMarker,
+  };
+
+  static ProviderUserAgent? parse(String? raw) =>
+      switch (raw?.trim().toLowerCase()) {
+        'default' => ProviderUserAgent.defaultUa,
+        'prizrak' => ProviderUserAgent.prizrak,
+        _ => null,
+      };
+}
+
 /// A panel's subscription headers, off [Profile.providerHeaders]; a new
 /// header is a getter here and nothing else.
 class ProviderHeaders {
@@ -48,6 +68,11 @@ class ProviderHeaders {
   }
 
   static const maxUpdateIntervalHours = 24 * 366;
+
+  /// `flclashx-ua: default|prizrak`: the User-Agent the panel serves the
+  /// subscription for. A missing or unknown value leaves the setting alone.
+  ProviderUserAgent? get userAgent =>
+      ProviderUserAgent.parse(text('flclashx-ua'));
 
   ViewRequest? get view => ViewRequest.parse(text('flclashx-view'));
 
