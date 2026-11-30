@@ -2,6 +2,34 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "0.5.10",
+      "tag": "v0.5.10",
+      "date": "2026-12-01",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "dca3ded",
+              "scope": "headers",
+              "text": "A flclashx-ua header asks for the default or prizrak User-Agent; the setting switches and the subscription is requested again, and the choice stays put when set to default"
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "dca3ded",
+              "scope": "settings",
+              "text": "An explicit default User-Agent choice no longer reverts to prizrak after a restart"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.5.9",
       "tag": "v0.5.9",
       "date": "2026-11-30",
