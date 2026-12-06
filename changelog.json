@@ -2,6 +2,29 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "0.5.11",
+      "tag": "v0.5.11",
+      "date": "2026-12-07",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "a3765ec",
+              "scope": "windows",
+              "text": "Flutter 3.50.2: fixes a Windows crash while rendering and freezes of the Linux window"
+            },
+            {
+              "id": "b1840c9",
+              "scope": "disclaimer",
+              "text": "The terms no longer claim the app sends crash reports to Firebase: it collects nothing"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.5.10",
       "tag": "v0.5.10",
       "date": "2026-12-02",

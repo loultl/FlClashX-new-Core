@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.5.11 (2026-12-07)
+
+**Bug Fixes**
+
+- **windows** Flutter 3.50.2: fixes a Windows crash while rendering and freezes of the Linux window (a3765ec)
+- **disclaimer** The terms no longer claim the app sends crash reports to Firebase: it collects nothing (b1840c9)
+
 ## v0.5.10 (2026-12-02)
 
 **Features**
