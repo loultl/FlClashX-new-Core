@@ -351,21 +351,23 @@ jobs:
           - platform: windows
             os: blacksmith-4vcpu-windows-2025
             arch: amd64
+          # 22.04 keeps the glibc floor of the Linux packages.
           - platform: linux
-            os: blacksmith-4vcpu-ubuntu-2404
+            os: blacksmith-4vcpu-ubuntu-2204
+            arch: amd64
+          # Blacksmith has no Intel Macs or Windows on Arm; those rows stay on GitHub.
+          - platform: macos
+            os: macos-26-intel
             arch: amd64
           - platform: macos
-            os: blacksmith-6vcpu-macos-27
-            arch: amd64
-          - platform: macos
-            os: blacksmith-6vcpu-macos-27
+            os: macos-26-intel
             arch: amd64
             legacy: true
           - platform: macos
             os: blacksmith-6vcpu-macos-26
             arch: arm64
           - platform: windows
-            os: blacksmith-4vcpu-windows-2025
+            os: windows-11-arm
             arch: arm64
             flutter-channel: master
           - platform: linux
@@ -419,7 +421,7 @@ jobs:
         uses: gradle/actions/setup-gradle@v6
 
       - name: Enable git long paths (Windows)
-        if: startsWith(matrix.os, 'windows')
+        if: runner.os == 'Windows'
         run: git config --global core.longpaths true
 
       - name: Setup Inno Setup
