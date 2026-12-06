@@ -355,17 +355,18 @@ jobs:
           - platform: linux
             os: blacksmith-4vcpu-ubuntu-2204
             arch: amd64
-          # Blacksmith has no Intel Macs or Windows on Arm; those rows stay on GitHub.
+          # Apple Silicon builds the Intel DMGs too: setup.dart --arch picks the slice.
           - platform: macos
-            os: macos-26-intel
+            os: blacksmith-6vcpu-macos-26
             arch: amd64
           - platform: macos
-            os: macos-26-intel
+            os: blacksmith-6vcpu-macos-26
             arch: amd64
             legacy: true
           - platform: macos
             os: blacksmith-6vcpu-macos-26
             arch: arm64
+          # Blacksmith has no Windows on Arm.
           - platform: windows
             os: windows-11-arm
             arch: arm64
@@ -553,7 +554,7 @@ jobs:
         env:
           ANDROID_NDK_HOME: ${{ steps.build-ndk.outputs.ndk-path }}
           APPLE_DEVELOPER_ID: ${{ startsWith(matrix.platform,'macos') && env.IS_STABLE == 'true' && secrets.APPLE_DEVELOPER_ID || '' }}
-        run: dart setup.dart ${{ matrix.platform }} ${{ env.IS_STABLE == 'true' && '--env stable' || '' }} -v
+        run: dart setup.dart ${{ matrix.platform }} ${{ matrix.platform == 'macos' && format('--arch {0}', matrix.arch) || '' }} ${{ env.IS_STABLE == 'true' && '--env stable' || '' }} -v
 
       - name: Check every legacy binary runs on macOS ${{ env.LEGACY_MACOS }}
         if: matrix.legacy

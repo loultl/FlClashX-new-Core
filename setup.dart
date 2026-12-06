@@ -187,6 +187,11 @@ String? macosChannelConfig(String env) => env == 'pre'
           'APP_DISPLAY_NAME = $_appName Pre\n'
     : null;
 
+/// What `macos/Runner/Configs/Arch.xcconfig` holds for [arch]: the one slice
+/// the DMG ships, which the host need not run.
+String macosArchConfig(String arch) =>
+    'ARCHS = ${arch == 'amd64' ? 'x86_64' : 'arm64'}\n';
+
 /// The `.app` name a DMG of [env] installs, kept apart from the stable one in
 /// `/Applications`.
 String macosBundleName(String env) =>
@@ -491,7 +496,11 @@ Future<void> _packageMacos(_Build build, {required String env}) async {
     p.join(build.rootDir, 'macos', 'Runner', 'Configs', 'Channel.xcconfig'),
   );
   final channelConfig = macosChannelConfig(env);
+  final archConfig = File(
+    p.join(build.rootDir, 'macos', 'Runner', 'Configs', 'Arch.xcconfig'),
+  );
   try {
+    archConfig.writeAsStringSync(macosArchConfig(build.arch));
     if (channelConfig == null) {
       if (channel.existsSync()) channel.deleteSync();
     } else {
@@ -505,6 +514,7 @@ Future<void> _packageMacos(_Build build, {required String env}) async {
     ]);
   } finally {
     if (channel.existsSync()) channel.deleteSync();
+    if (archConfig.existsSync()) archConfig.deleteSync();
   }
   final products = p.join(build.rootDir, 'build/macos/Build/Products/Release');
   final built = p.join(products, '$_appName.app');

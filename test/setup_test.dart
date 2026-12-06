@@ -35,6 +35,19 @@ void main() {
       expect(gitignore, contains('/macos/Runner/Configs/Channel.xcconfig'));
     });
 
+    test('a macOS build ships the slice it is asked for, last in Release', () {
+      expect(setup.macosArchConfig('amd64'), 'ARCHS = x86_64\n');
+      expect(setup.macosArchConfig('arm64'), 'ARCHS = arm64\n');
+
+      final release = File(
+        p.join('macos', 'Runner', 'Configs', 'Release.xcconfig'),
+      ).readAsLinesSync().where((line) => line.trim().isNotEmpty);
+      final gitignore = File('.gitignore').readAsStringSync();
+
+      expect(release.last, '#include? "Arch.xcconfig"');
+      expect(gitignore, contains('/macos/Runner/Configs/Arch.xcconfig'));
+    });
+
     test('a macOS release build fails when its defines and bundle id part', () {
       final project = File(
         p.join('macos', 'Runner.xcodeproj', 'project.pbxproj'),
