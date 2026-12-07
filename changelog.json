@@ -19,6 +19,21 @@
               "id": "b1840c9",
               "scope": "disclaimer",
               "text": "The terms no longer claim the app sends crash reports to Firebase: it collects nothing"
+            },
+            {
+              "id": "bfdda45",
+              "scope": "ui",
+              "text": "Hovering the floating navigation bar with a mouse no longer shows a highlight that looks like a selection"
+            }
+          ]
+        },
+        {
+          "type": "perf",
+          "entries": [
+            {
+              "id": "c59ee5e",
+              "scope": "theme",
+              "text": "The Liquid Glass previews on the theme page are cheaper to draw"
             }
           ]
         }
