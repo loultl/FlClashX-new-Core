@@ -1731,6 +1731,16 @@ class AppLocalizations {
     );
   }
 
+  /// `Speed and server in notification`
+  String get showNotificationStats {
+    return Intl.message(
+      'Speed and server in notification',
+      name: 'showNotificationStats',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Pure black mode`
   String get pureBlackMode {
     return Intl.message(

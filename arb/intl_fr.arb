@@ -219,6 +219,7 @@
   "autoCloseConnectionsDesc": "La fermeture automatique coupe les connexions ouvertes lorsque vous changez de proxy.",
   "onlyStatisticsProxy": "Ne compter que le trafic proxy",
   "showNotificationStopAction": "Bouton Arrêter dans la notification",
+  "showNotificationStats": "Vitesse et serveur dans la notification",
   "pureBlackMode": "Mode noir pur",
   "liquidGlass": "Liquid Glass",
   "liquidGlassReduced": "Liquid Glass simplifié durablement : l'appareil ne suit pas.",

@@ -1510,6 +1510,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "show": MessageLookupByLibrary.simpleMessage("표시"),
     "showLess": MessageLookupByLibrary.simpleMessage("접기"),
     "showMore": MessageLookupByLibrary.simpleMessage("펼치기"),
+    "showNotificationStats": MessageLookupByLibrary.simpleMessage(
+      "알림에 속도와 서버 표시",
+    ),
     "showNotificationStopAction": MessageLookupByLibrary.simpleMessage(
       "알림에 중지 버튼 표시",
     ),

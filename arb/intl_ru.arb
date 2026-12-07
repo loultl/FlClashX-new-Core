@@ -219,6 +219,7 @@
   "autoCloseConnectionsDesc": "Автозакрытие соединений обрывает открытые соединения при смене прокси.",
   "onlyStatisticsProxy": "Учитывать только трафик прокси",
   "showNotificationStopAction": "Кнопка остановки в уведомлении",
+  "showNotificationStats": "Скорость и сервер в уведомлении",
   "pureBlackMode": "Чисто чёрный режим",
   "liquidGlass": "Жидкое стекло",
   "liquidGlassReduced": "Стекло упрощено насовсем: устройство не успевает.",

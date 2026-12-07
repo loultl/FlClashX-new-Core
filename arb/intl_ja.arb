@@ -219,6 +219,7 @@
   "autoCloseConnectionsDesc": "プロキシを切り替えると、既存の接続を自動的に閉じます。",
   "onlyStatisticsProxy": "プロキシトラフィックのみ集計",
   "showNotificationStopAction": "通知に停止ボタンを表示",
+  "showNotificationStats": "通知に速度とサーバーを表示",
   "pureBlackMode": "ピュアブラックモード",
   "liquidGlass": "リキッドグラス",
   "liquidGlassReduced": "描画が追いつかないため、リキッドグラスを簡略化したままにします。",

@@ -1936,6 +1936,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "show": MessageLookupByLibrary.simpleMessage("Mostrar"),
     "showLess": MessageLookupByLibrary.simpleMessage("Contraer"),
     "showMore": MessageLookupByLibrary.simpleMessage("Expandir"),
+    "showNotificationStats": MessageLookupByLibrary.simpleMessage(
+      "Velocidad y servidor en la notificación",
+    ),
     "showNotificationStopAction": MessageLookupByLibrary.simpleMessage(
       "Botón de detener en la notificación",
     ),

@@ -219,6 +219,7 @@
   "autoCloseConnectionsDesc": "自动关闭连接会在切换代理后断开已有连接。",
   "onlyStatisticsProxy": "仅统计代理流量",
   "showNotificationStopAction": "通知栏显示停止按钮",
+  "showNotificationStats": "在通知中显示速度和节点",
   "pureBlackMode": "纯黑模式",
   "liquidGlass": "液态玻璃",
   "liquidGlassReduced": "设备性能不足，液态玻璃已永久简化。",
