@@ -188,7 +188,7 @@ jobs:
   go:
     name: Go core
     if: *checks
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: blacksmith-4vcpu-ubuntu-2404-arm
     steps:
       - name: Checkout
         uses: useblacksmith/checkout@v1
@@ -293,7 +293,7 @@ jobs:
   rust:
     name: Rust
     if: *checks
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: blacksmith-4vcpu-ubuntu-2404-arm
     steps:
       - name: Checkout
         uses: useblacksmith/checkout@v1
@@ -832,7 +832,7 @@ jobs:
     needs: [ upload, aur-publish ]
     # Posts as long as the GitHub release succeeded, whatever AUR did.
     if: always() && needs.upload.result == 'success'
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: blacksmith-4vcpu-ubuntu-2404-arm
     steps:
       - name: Checkout
         uses: useblacksmith/checkout@v1

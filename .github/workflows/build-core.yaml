@@ -21,10 +21,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { platform: windows, arch: amd64, goos: windows, goarch: amd64, ext: .exe, os: blacksmith-4vcpu-ubuntu-2404 }
-          - { platform: windows, arch: arm64, goos: windows, goarch: arm64, ext: .exe, os: blacksmith-4vcpu-ubuntu-2404 }
-          - { platform: linux, arch: amd64, goos: linux, goarch: amd64, ext: "", os: blacksmith-4vcpu-ubuntu-2404 }
-          - { platform: linux, arch: arm64, goos: linux, goarch: arm64, ext: "", os: blacksmith-4vcpu-ubuntu-2404 }
+          - { platform: windows, arch: amd64, goos: windows, goarch: amd64, ext: .exe, os: blacksmith-4vcpu-ubuntu-2404-arm }
+          - { platform: windows, arch: arm64, goos: windows, goarch: arm64, ext: .exe, os: blacksmith-4vcpu-ubuntu-2404-arm }
+          - { platform: linux, arch: amd64, goos: linux, goarch: amd64, ext: "", os: blacksmith-4vcpu-ubuntu-2404-arm }
+          - { platform: linux, arch: arm64, goos: linux, goarch: arm64, ext: "", os: blacksmith-4vcpu-ubuntu-2404-arm }
           - { platform: macos, arch: amd64, goos: darwin, goarch: amd64, ext: "", os: blacksmith-6vcpu-macos-26 }
           - { platform: macos, arch: arm64, goos: darwin, goarch: arm64, ext: "", os: blacksmith-6vcpu-macos-26 }
 
@@ -67,7 +67,7 @@ jobs:
 
   release:
     needs: build
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: blacksmith-4vcpu-ubuntu-2404-arm
     permissions:
       contents: write
     steps:
