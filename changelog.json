@@ -8,6 +8,21 @@
       "prerelease": false,
       "groups": [
         {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "4b5be2a",
+              "scope": "proxies",
+              "text": "In the proxies list, a group whose last delay test timed out has an orange delay test button, so the groups behind the dashboard's timed-out count are easy to find"
+            },
+            {
+              "id": "8b4e67e",
+              "scope": "android",
+              "text": "An optional setting shows the live speed and the current server in the VPN notification, updated only while the screen is on"
+            }
+          ]
+        },
+        {
           "type": "fix",
           "entries": [
             {

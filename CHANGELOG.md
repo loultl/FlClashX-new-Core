@@ -2,6 +2,11 @@
 
 ## v0.5.11 (2026-12-07)
 
+**Features**
+
+- **proxies** In the proxies list, a group whose last delay test timed out has an orange delay test button, so the groups behind the dashboard's timed-out count are easy to find (4b5be2a)
+- **android** An optional setting shows the live speed and the current server in the VPN notification, updated only while the screen is on (8b4e67e)
+
 **Bug Fixes**
 
 - **windows** Flutter 3.50.2: fixes a Windows crash while rendering and freezes of the Linux window (a3765ec)
