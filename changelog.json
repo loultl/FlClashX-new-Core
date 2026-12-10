@@ -11,11 +11,6 @@
           "type": "feat",
           "entries": [
             {
-              "id": "dca3ded",
-              "scope": "headers",
-              "text": "A flclashx-ua header asks for the default or prizrak User-Agent; the setting switches and the subscription is requested again, and the choice stays put when set to default"
-            },
-            {
               "id": "ae45845",
               "scope": "proxies",
               "text": "The card of the proxy in use has a thin outline, so it stands out in a long list"
@@ -35,11 +30,6 @@
         {
           "type": "fix",
           "entries": [
-            {
-              "id": "dca3ded",
-              "scope": "settings",
-              "text": "An explicit default User-Agent choice no longer reverts to prizrak after a restart"
-            },
             {
               "id": "1af2def",
               "scope": "linux",
@@ -64,6 +54,11 @@
               "id": "bfdda45",
               "scope": "ui",
               "text": "Hovering the floating navigation bar with a mouse no longer shows a highlight that looks like a selection"
+            },
+            {
+              "id": "f0b666f",
+              "scope": "proxies",
+              "text": "The Smart details sheet lists only the nodes in that Smart group, so a ranking left behind by an earlier subscription no longer shows proxy nodes from the rest of the profile"
             }
           ]
         },
