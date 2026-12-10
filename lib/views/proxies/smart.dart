@@ -128,8 +128,14 @@ class _SmartDetailsViewState extends ConsumerState<SmartDetailsView>
         ),
       );
     }
+    final group = ref.watch(groupsProvider).getGroup(widget.groupName);
+    final memberNames = {
+      for (final proxy in group?.all ?? const <Proxy>[]) proxy.name,
+    };
     final search = SearchQuery(_query);
-    final rows = (weights ?? const <SmartWeight>[]).indexed
+    final rows = (weights ?? const <SmartWeight>[])
+        .onlyMembers(memberNames)
+        .indexed
         .where((entry) => search.matches([entry.$2.name, entry.$2.rank]))
         .toList(growable: false);
     return NullStatusSwitcher(

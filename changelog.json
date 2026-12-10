@@ -2,6 +2,84 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "0.5.11",
+      "tag": "v0.5.11",
+      "date": "2026-12-10",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "dca3ded",
+              "scope": "headers",
+              "text": "A flclashx-ua header asks for the default or prizrak User-Agent; the setting switches and the subscription is requested again, and the choice stays put when set to default"
+            },
+            {
+              "id": "ae45845",
+              "scope": "proxies",
+              "text": "The card of the proxy in use has a thin outline, so it stands out in a long list"
+            },
+            {
+              "id": "4b5be2a",
+              "scope": "proxies",
+              "text": "In the proxies list, a group whose last delay test timed out has an orange delay test button, so the groups behind the dashboard's timed-out count are easy to find"
+            },
+            {
+              "id": "8b4e67e",
+              "scope": "android",
+              "text": "An optional setting shows the live speed and the current server in the VPN notification, updated only while the screen is on"
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "dca3ded",
+              "scope": "settings",
+              "text": "An explicit default User-Agent choice no longer reverts to prizrak after a restart"
+            },
+            {
+              "id": "1af2def",
+              "scope": "linux",
+              "text": "After a deb upgrade from 0.4 the install directory belongs to root again, so the Helper installs and TUN turns on — thanks to Samriel"
+            },
+            {
+              "id": "b141b04",
+              "scope": "linux",
+              "text": "On Linux with the proprietary NVIDIA driver the window shows the whole interface again instead of a corner of it — thanks to Samriel"
+            },
+            {
+              "id": "a3765ec",
+              "scope": "windows",
+              "text": "Flutter 3.50.2: fixes a Windows crash while rendering and freezes of the Linux window"
+            },
+            {
+              "id": "b1840c9",
+              "scope": "disclaimer",
+              "text": "The terms no longer claim the app sends crash reports to Firebase: it collects nothing"
+            },
+            {
+              "id": "bfdda45",
+              "scope": "ui",
+              "text": "Hovering the floating navigation bar with a mouse no longer shows a highlight that looks like a selection"
+            }
+          ]
+        },
+        {
+          "type": "perf",
+          "entries": [
+            {
+              "id": "c59ee5e",
+              "scope": "theme",
+              "text": "The Liquid Glass previews on the theme page are cheaper to draw"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.5.10",
       "tag": "v0.5.10",
       "date": "2026-12-01",

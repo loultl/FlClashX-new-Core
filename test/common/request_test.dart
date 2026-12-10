@@ -69,6 +69,15 @@ class _HostAdapter implements HttpClientAdapter {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  setUp(() {
+    globalState.packageInfo = PackageInfo(
+      appName: 'FlClashX',
+      packageName: 'com.follow.clashx',
+      version: '0.5.9',
+      buildNumber: '1',
+    );
+  });
+
   test('getTextResponseForUrl propagates the typed DioException', () async {
     // flutter_test's mocked HttpClient answers every request with HTTP 400,
     // which Dio surfaces as a badResponse DioException.
@@ -85,12 +94,6 @@ void main() {
   });
 
   test('getFileResponseForUrl propagates the typed DioException', () async {
-    globalState.packageInfo = PackageInfo(
-      appName: 'FlClashX',
-      packageName: 'com.follow.clashx',
-      version: '0.5.9',
-      buildNumber: '1',
-    );
     await expectLater(
       request.getFileResponseForUrl('http://127.0.0.1/anything'),
       throwsA(

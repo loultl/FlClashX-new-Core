@@ -636,6 +636,9 @@ class ListHeader extends ConsumerWidget {
     final isDelayTesting = ref.watch(
       delayTestingGroupsProvider.select((state) => state.contains(groupName)),
     );
+    final groupDelay = ref.watch(
+      delayProvider(proxyName: groupName, testUrl: group.testUrl),
+    );
     final colorScheme = context.colorScheme;
     final level = floating > 0
         ? SurfaceLevel.floatingOf(colorScheme)
@@ -669,6 +672,7 @@ class ListHeader extends ConsumerWidget {
               isExpand: isExpand,
               isDelayTesting: isDelayTesting,
               groupType: group.type.name,
+              timedOut: groupDelay != null && groupDelay < 0,
               onDelayTest: () {
                 ref
                     .read(proxiesActionProvider.notifier)
@@ -845,6 +849,7 @@ class _GroupActions extends StatelessWidget {
     required this.isExpand,
     required this.isDelayTesting,
     required this.groupType,
+    required this.timedOut,
     required this.onDelayTest,
     required this.onToggle,
   });
@@ -853,11 +858,16 @@ class _GroupActions extends StatelessWidget {
   final bool isExpand;
   final bool isDelayTesting;
   final String groupType;
+
+  /// The group's own last test timed out, the count the dashboard's proxy
+  /// group card reports.
+  final bool timedOut;
   final VoidCallback onDelayTest;
   final VoidCallback onToggle;
 
   @override
   Widget build(BuildContext context) {
+    final appLocalizations = context.appLocalizations;
     return TonalButtonTheme(
       size: TonalButtonSize.compact,
       child: Row(
@@ -865,18 +875,23 @@ class _GroupActions extends StatelessWidget {
           if (groupType == GroupType.Smart.name)
             SmartDetailsButton(groupName: groupName),
           IconButton(
-            tooltip: context.appLocalizations.delayTest,
+            tooltip: timedOut
+                ? '${appLocalizations.timeout} · ${appLocalizations.delayTest}'
+                : appLocalizations.delayTest,
             onPressed: isDelayTesting ? null : onDelayTest,
             icon: isDelayTesting
                 ? CommonCircleLoading(size: TonalButtonSize.compact.icon)
-                : const GlyphIcon(AppGlyphs.bolt),
+                : GlyphIcon(
+                    AppGlyphs.bolt,
+                    color: timedOut ? context.colorScheme.warning : null,
+                  ),
           ),
           const SizedBox(width: 6),
           ElasticPress(
             child: IconButton(
               tooltip: isExpand
-                  ? context.appLocalizations.showLess
-                  : context.appLocalizations.showMore,
+                  ? appLocalizations.showLess
+                  : appLocalizations.showMore,
               onPressed: onToggle,
               icon: CommonExpandIcon(expand: isExpand),
             ),
