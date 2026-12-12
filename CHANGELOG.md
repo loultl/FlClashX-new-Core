@@ -6,6 +6,10 @@
 
 - **core** mihomo v1.19.35: IPv6 fixes in TUN, DNS that recovers after a network change, domain sniffing that no longer switches itself off for an address, and a DNS setting that turns off Fake-IP mapping (6fabf93)
 
+**Bug Fixes**
+
+- **windows** Restart in the tray menu opens the app again instead of only closing it (1c4540f)
+
 ## v0.5.11 (2026-12-07)
 
 **Features**
