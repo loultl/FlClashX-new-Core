@@ -311,6 +311,8 @@
   "fakeipRange6": "Rango Fake-IP (IPv6)",
   "fakeipFilterMode": "Modo de filtro Fake-IP",
   "fakeipFilterModeDesc": "En el modo de filtro Fake-IP, la lista negra excluye las coincidencias, la lista blanca aplica Fake-IP solo a las coincidencias y rule coincide según las reglas.",
+  "fakeipDisableMapping": "Desactivar mapeo Fake-IP",
+  "fakeipDisableMappingDesc": "Desactivar mapeo Fake-IP deja de restaurar el dominio de las conexiones a las IP reales de los dominios filtrados.",
   "fakeipTtl": "TTL de Fake-IP",
   "reset": "Restablecer",
   "actionView": "Mostrar/Ocultar",

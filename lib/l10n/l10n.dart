@@ -2501,6 +2501,26 @@ class AppLocalizations {
     );
   }
 
+  /// `Disable Fake-IP mapping`
+  String get fakeipDisableMapping {
+    return Intl.message(
+      'Disable Fake-IP mapping',
+      name: 'fakeipDisableMapping',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Disable Fake-IP mapping stops restoring the domain of connections to the real IPs that filtered domains resolve to.`
+  String get fakeipDisableMappingDesc {
+    return Intl.message(
+      'Disable Fake-IP mapping stops restoring the domain of connections to the real IPs that filtered domains resolve to.',
+      name: 'fakeipDisableMappingDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Fake-IP TTL`
   String get fakeipTtl {
     return Intl.message('Fake-IP TTL', name: 'fakeipTtl', desc: '', args: []);

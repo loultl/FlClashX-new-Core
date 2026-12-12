@@ -1234,8 +1234,8 @@ abstract class Dns with _$Dns {
     String fakeIpRange,
     @Default('') @JsonKey(name: 'fake-ip-range6') String fakeIpRange6,
     @Default([
-      'dns.msftnsci.com',
-      'www.msftnsci.com',
+      'dns.msftncsi.com',
+      'www.msftncsi.com',
       'www.msftconnecttest.com',
     ])
     @JsonKey(name: 'fake-ip-filter')
@@ -1243,6 +1243,9 @@ abstract class Dns with _$Dns {
     @Default(FakeIpFilterMode.blacklist)
     @JsonKey(name: 'fake-ip-filter-mode')
     FakeIpFilterMode fakeIpFilterMode,
+    @Default(false)
+    @JsonKey(name: 'fake-ip-disable-mapping')
+    bool fakeIpDisableMapping,
     @Default(1) @JsonKey(name: 'fake-ip-ttl') int fakeIpTtl,
     @Default({})
     @JsonKey(name: 'nameserver-policy')

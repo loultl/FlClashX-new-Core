@@ -311,6 +311,8 @@
   "fakeipRange6": "Диапазон Fake-IP (IPv6)",
   "fakeipFilterMode": "Режим фильтра Fake-IP",
   "fakeipFilterModeDesc": "blacklist: совпавшие домены не получают Fake-IP; whitelist: Fake-IP получают только они; rule: по правилам.",
+  "fakeipDisableMapping": "Отключить сопоставление Fake-IP",
+  "fakeipDisableMappingDesc": "«Отключить сопоставление Fake-IP» перестаёт восстанавливать домен у соединений с реальными IP доменов из фильтра.",
   "fakeipTtl": "TTL Fake-IP",
   "reset": "Сброс",
   "actionView": "Показать/Скрыть",
