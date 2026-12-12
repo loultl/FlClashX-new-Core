@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.12 (2026-12-12)
+
+**Features**
+
+- **core** mihomo v1.19.35: IPv6 fixes in TUN, DNS that recovers after a network change, domain sniffing that no longer switches itself off for an address, and a DNS setting that turns off Fake-IP mapping (6fabf93)
+
 ## v0.5.11 (2026-12-07)
 
 **Features**
