@@ -488,7 +488,14 @@ jobs:
       - name: Setup
         env:
           ANDROID_NDK_HOME: ${{ steps.build-ndk.outputs.ndk-path }}
-        run: dart setup.dart ${{ matrix.platform }} ${{ env.IS_STABLE == 'true' && '--env stable' || '' }} -v
+        run: >-
+          dart setup.dart ${{ matrix.platform }}
+          ${{ matrix.platform == 'macos' && format('--arch {0}', matrix.arch) || '' }}
+          ${{ env.IS_STABLE == 'true' && '--env stable' || '' }} -v
+
+      - name: Verify macOS disk image
+        if: matrix.platform == 'macos'
+        run: test -s "dist/FlClashX-macos-${{ matrix.arch }}.dmg"
 
       - name: Upload
         uses: actions/upload-artifact@v6
