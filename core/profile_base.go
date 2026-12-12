@@ -191,7 +191,7 @@ func loadConfigWithBase(base *SetupBase, configPath string) (*config.Config, err
 	if err != nil {
 		return nil, err
 	}
-	raw := config.DefaultRawConfig()
+	raw := defaultRawConfig()
 	if err := document.Decode(raw); err != nil {
 		return nil, err
 	}

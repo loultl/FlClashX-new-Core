@@ -11,13 +11,13 @@ import (
 // is 0); the scalar keeps its literal text, so retagging it restores the id.
 func unmarshalRawConfig(buf []byte) (*config.RawConfig, error) {
 	if !bytes.Contains(buf, []byte("short-id")) {
-		return config.UnmarshalRawConfig(buf)
+		return decodeRawConfig(buf)
 	}
 	var document yaml.Node
 	if yaml.Unmarshal(buf, &document) != nil || !retagShortIDs(&document) {
-		return config.UnmarshalRawConfig(buf)
+		return decodeRawConfig(buf)
 	}
-	rawConfig := config.DefaultRawConfig()
+	rawConfig := defaultRawConfig()
 	if err := document.Decode(rawConfig); err != nil {
 		return nil, err
 	}

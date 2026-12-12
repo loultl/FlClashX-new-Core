@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:ffi';
 import 'dart:io';
 import 'dart:math';
@@ -190,22 +191,18 @@ Future<void> _relaunchAfterExit(String command, List<String> arguments) {
 Future<void> relaunchSelfAfterExit() async {
   final executable = Platform.resolvedExecutable;
   if (Platform.isWindows) {
-    await Process.start(
+    // Not detached: that mode withholds the console, and PowerShell quits
+    // without one before it runs the script. An attached child gets a
+    // windowless console and still outlives this process.
+    final shell = await Process.start(
       windowsPowerShell,
-      [
-        '-NoProfile',
-        '-NonInteractive',
-        '-WindowStyle',
-        'Hidden',
-        '-Command',
-        _restartScript,
-      ],
+      ['-NoProfile', '-NonInteractive', '-Command', _restartScript],
       environment: {
         _restartPidVariable: '$pid',
         _restartExecutableVariable: executable,
       },
-      mode: ProcessStartMode.detached,
     );
+    shell.stdin.close().ignore();
     return;
   }
   if (Platform.isMacOS) {
