@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.5.12 (2026-12-12)
+
+**Bug Fixes**
+
+- **tun** Updated sing-tun to v0.4.30 for IPv6 fixes. An unknown dns-mode now falls back to the default so TUN can start. (6fabf93)
+- **dns** Corrected the Windows connectivity check domains in the default Fake-IP filter. (3b4d268)
+- **windows** Restart in the tray menu opens the app again instead of only closing it (1c4540f)
+
 ## v0.5.11 (2026-12-07)
 
 **Features**

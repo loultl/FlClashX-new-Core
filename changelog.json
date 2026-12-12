@@ -2,6 +2,34 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "0.5.12",
+      "tag": "v0.5.12",
+      "date": "2026-12-12",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "6fabf93",
+              "scope": "tun",
+              "text": "Updated sing-tun to v0.4.30 for IPv6 fixes. An unknown dns-mode now falls back to the default so TUN can start."
+            },
+            {
+              "id": "3b4d268",
+              "scope": "dns",
+              "text": "Corrected the Windows connectivity check domains in the default Fake-IP filter."
+            },
+            {
+              "id": "1c4540f",
+              "scope": "windows",
+              "text": "Restart in the tray menu opens the app again instead of only closing it"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.5.11",
       "tag": "v0.5.11",
       "date": "2026-12-10",
