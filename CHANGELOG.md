@@ -1,5 +1,18 @@
 # Changelog
 
+## v0.5.13 (2026-12-22)
+
+**Features**
+
+- **core** Updated Prizrak-Core to v1.19.35-r1. Fake-IP filters now support SRC-IP-CIDR rules. (73a8a0e)
+- **dns** Added a DNS setting to disable domain mapping for real IPs returned by the Fake-IP filter. The default behavior is unchanged. (2faa551)
+- **tls** Updated prizrak-utls with the Edge 157 fingerprint and a more uniform shuffle of Chrome TLS extensions. (fa2ea8d)
+
+**Bug Fixes**
+
+- **core** DNS lookups no longer get stuck after a network change. Closing a connection before any data arrives no longer disables domain detection for that address. (73a8a0e)
+- **profiles** Hysteria2 links preserve escaped passwords and IPv6 addresses with port hopping. (f7ce4da)
+
 ## v0.5.12 (2026-12-12)
 
 **Bug Fixes**

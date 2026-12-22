@@ -2,6 +2,49 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "0.5.13",
+      "tag": "v0.5.13",
+      "date": "2026-12-22",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "73a8a0e",
+              "scope": "core",
+              "text": "Updated Prizrak-Core to v1.19.35-r1. Fake-IP filters now support SRC-IP-CIDR rules."
+            },
+            {
+              "id": "2faa551",
+              "scope": "dns",
+              "text": "Added a DNS setting to disable domain mapping for real IPs returned by the Fake-IP filter. The default behavior is unchanged."
+            },
+            {
+              "id": "fa2ea8d",
+              "scope": "tls",
+              "text": "Updated prizrak-utls with the Edge 157 fingerprint and a more uniform shuffle of Chrome TLS extensions."
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "73a8a0e",
+              "scope": "core",
+              "text": "DNS lookups no longer get stuck after a network change. Closing a connection before any data arrives no longer disables domain detection for that address."
+            },
+            {
+              "id": "f7ce4da",
+              "scope": "profiles",
+              "text": "Hysteria2 links preserve escaped passwords and IPv6 addresses with port hopping."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.5.12",
       "tag": "v0.5.12",
       "date": "2026-12-12",
