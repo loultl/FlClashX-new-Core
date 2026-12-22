@@ -3,7 +3,6 @@ package core
 import (
 	"encoding/json"
 	"errors"
-	"fmt"
 	"maps"
 	"os"
 	"path/filepath"
@@ -115,29 +114,6 @@ func handleDecryptConfig(params DecryptConfigParams) (string, error) {
 	return string(buf), nil
 }
 
-// Correct the NCSI defaults in Prizrak-Core v1.19.34-r4 before decoding,
-// so an explicit fake-ip-filter in a profile always wins.
-func defaultRawConfig() *config.RawConfig {
-	raw := config.DefaultRawConfig()
-	for i, domain := range raw.DNS.FakeIPFilter {
-		raw.DNS.FakeIPFilter[i] = strings.Replace(domain, ".msftnsci.com", ".msftncsi.com", 1)
-	}
-	return raw
-}
-
-// Keep the decryption and YAML handling of config.UnmarshalRawConfig.
-func decodeRawConfig(buf []byte) (*config.RawConfig, error) {
-	buf, err := age.DecryptBytes(buf)
-	if err != nil {
-		return nil, fmt.Errorf("decrypt config error: %w", err)
-	}
-	raw := defaultRawConfig()
-	if err := yaml.Unmarshal(buf, raw); err != nil {
-		return nil, err
-	}
-	return raw, nil
-}
-
 // mihomo writes the NTP time with settimeofday, which Android's app seccomp
 // policy answers by killing the process rather than with EPERM.
 var systemTimeWritable = runtime.GOOS != "android"
@@ -147,7 +123,7 @@ func loadConfig(path string) (*config.Config, error) {
 	if err != nil {
 		return nil, err
 	}
-	raw, err := decodeRawConfig(buf)
+	raw, err := config.UnmarshalRawConfig(buf)
 	if err != nil {
 		return nil, err
 	}
@@ -160,13 +136,6 @@ func loadConfig(path string) (*config.Config, error) {
 }
 
 func withPlatformLimits(cfg *config.Config) *config.Config {
-	// The pinned core otherwise refuses to start TUN for an unknown mode.
-	switch mode := cfg.General.Tun.DNSMode; mode {
-	case "", "disabled", "native", "hijack":
-	default:
-		log.Warnln("[TUN] ignored invalid dns-mode: %s", mode)
-		cfg.General.Tun.DNSMode = ""
-	}
 	if cfg.NTP.WriteToSystem && !systemTimeWritable {
 		log.Warnln("ntp write-to-system ignored: Android does not let apps set the system time")
 		cfg.NTP.WriteToSystem = false
@@ -305,7 +274,7 @@ func applyConfig(params *SetupParams) error {
 			"config apply failed, falling back to the built-in default - no proxies will be available: %v",
 			err,
 		)
-		fallback, fallbackErr := config.ParseRawConfig(defaultRawConfig())
+		fallback, fallbackErr := config.ParseRawConfig(config.DefaultRawConfig())
 		if fallbackErr != nil {
 			return err
 		}

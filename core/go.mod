@@ -2,8 +2,8 @@ module core
 
 go 1.26.0
 
-// The browser fingerprints mihomo names (Firefox 148, Safari 26.3 and up)
-// live on utls' `v1.9.0-mod-meta` branch, which has no tag.
+// Keep these replacements in sync with Prizrak-Core's go.mod.
+// Go does not inherit replace directives from dependencies.
 replace github.com/metacubex/utls => github.com/legiz-ru/prizrak-utls v0.0.0-20261215085300-23ac8de3dc4c
 
 replace github.com/metacubex/mihomo => github.com/legiz-ru/Prizrak-Core v1.19.35-r1
@@ -20,7 +20,7 @@ require (
 	github.com/klauspost/compress v1.17.9
 	github.com/metacubex/chi v0.1.1
 	github.com/metacubex/http v0.1.8
-	github.com/metacubex/mihomo v1.19.34
+	github.com/metacubex/mihomo v1.19.35
 	github.com/metacubex/tls v0.1.9
 	github.com/miekg/dns v1.1.63
 	github.com/oschwald/maxminddb-golang v1.12.0
