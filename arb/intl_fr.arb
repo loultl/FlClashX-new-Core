@@ -311,6 +311,8 @@
   "fakeipRange6": "Plage Fake-IP (IPv6)",
   "fakeipFilterMode": "Mode du filtre Fake-IP",
   "fakeipFilterModeDesc": "En mode filtre Fake-IP, la liste noire exclut les correspondances, la liste blanche ne falsifie que les correspondances, et « rule » les traite comme des règles.",
+  "fakeipDisableMapping": "Désactiver le mappage Fake-IP",
+  "fakeipDisableMappingDesc": "Désactiver le mappage Fake-IP ne restitue plus le domaine des connexions vers les IP réelles des domaines filtrés.",
   "fakeipTtl": "TTL Fake-IP",
   "reset": "Réinitialiser",
   "actionView": "Afficher/Masquer",

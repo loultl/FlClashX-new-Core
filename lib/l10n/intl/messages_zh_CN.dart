@@ -641,6 +641,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "failedCount": m29,
     "failedItem": m30,
     "failedToLoad": MessageLookupByLibrary.simpleMessage("加载失败"),
+    "fakeipDisableMapping": MessageLookupByLibrary.simpleMessage(
+      "禁用 Fake-IP 映射",
+    ),
+    "fakeipDisableMappingDesc": MessageLookupByLibrary.simpleMessage(
+      "禁用 Fake-IP 映射后，连接到被过滤域名的真实 IP 时不再还原域名。",
+    ),
     "fakeipFilter": MessageLookupByLibrary.simpleMessage("Fake-IP过滤"),
     "fakeipFilterMode": MessageLookupByLibrary.simpleMessage("Fake-IP过滤模式"),
     "fakeipFilterModeDesc": MessageLookupByLibrary.simpleMessage(

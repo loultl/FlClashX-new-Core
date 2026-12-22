@@ -311,6 +311,8 @@
   "fakeipRange6": "Fake-IP范围（IPv6）",
   "fakeipFilterMode": "Fake-IP过滤模式",
   "fakeipFilterModeDesc": "Fake-IP 过滤模式中，blacklist 排除匹配项，whitelist 仅用于匹配项，rule 按规则匹配。",
+  "fakeipDisableMapping": "禁用 Fake-IP 映射",
+  "fakeipDisableMappingDesc": "禁用 Fake-IP 映射后，连接到被过滤域名的真实 IP 时不再还原域名。",
   "fakeipTtl": "Fake-IP TTL",
   "reset": "重置",
   "actionView": "显示/隐藏",

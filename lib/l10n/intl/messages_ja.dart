@@ -694,6 +694,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "failedCount": m29,
     "failedItem": m30,
     "failedToLoad": MessageLookupByLibrary.simpleMessage("読み込みに失敗しました"),
+    "fakeipDisableMapping": MessageLookupByLibrary.simpleMessage(
+      "Fake-IPマッピングを無効化",
+    ),
+    "fakeipDisableMappingDesc": MessageLookupByLibrary.simpleMessage(
+      "Fake-IP マッピングを無効にすると、フィルター対象ドメインの実 IP への接続でドメインを復元しなくなります。",
+    ),
     "fakeipFilter": MessageLookupByLibrary.simpleMessage("Fake-IPフィルター"),
     "fakeipFilterMode": MessageLookupByLibrary.simpleMessage("Fake-IPフィルターモード"),
     "fakeipFilterModeDesc": MessageLookupByLibrary.simpleMessage(

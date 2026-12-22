@@ -311,6 +311,8 @@
   "fakeipRange6": "Fake-IP 범위(IPv6)",
   "fakeipFilterMode": "Fake-IP 필터 모드",
   "fakeipFilterModeDesc": "Fake-IP 필터 모드에서 블랙리스트는 일치 항목을 제외하고, 화이트리스트는 일치 항목에만 가짜 IP를 사용하며, 규칙은 규칙에 따라 일치시킵니다.",
+  "fakeipDisableMapping": "Fake-IP 매핑 비활성화",
+  "fakeipDisableMappingDesc": "Fake-IP 매핑 비활성화는 필터된 도메인의 실제 IP로 가는 연결에서 도메인을 복원하지 않습니다.",
   "fakeipTtl": "Fake-IP TTL",
   "reset": "초기화",
   "actionView": "표시/숨기기",

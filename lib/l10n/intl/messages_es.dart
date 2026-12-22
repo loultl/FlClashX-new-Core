@@ -881,6 +881,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "failedCount": m29,
     "failedItem": m30,
     "failedToLoad": MessageLookupByLibrary.simpleMessage("No se pudo cargar"),
+    "fakeipDisableMapping": MessageLookupByLibrary.simpleMessage(
+      "Desactivar mapeo Fake-IP",
+    ),
+    "fakeipDisableMappingDesc": MessageLookupByLibrary.simpleMessage(
+      "Desactivar mapeo Fake-IP deja de restaurar el dominio de las conexiones a las IP reales de los dominios filtrados.",
+    ),
     "fakeipFilter": MessageLookupByLibrary.simpleMessage("Filtro Fake-IP"),
     "fakeipFilterMode": MessageLookupByLibrary.simpleMessage(
       "Modo de filtro Fake-IP",
