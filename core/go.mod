@@ -4,7 +4,7 @@ go 1.26.0
 
 // The browser fingerprints mihomo names (Firefox 148, Safari 26.3 and up)
 // live on utls' `v1.9.0-mod-meta` branch, which has no tag.
-replace github.com/metacubex/utls => github.com/legiz-ru/prizrak-utls v0.0.0-20261115193325-827c5267ec58
+replace github.com/metacubex/utls => github.com/legiz-ru/prizrak-utls v0.0.0-20261215085300-23ac8de3dc4c
 
 replace github.com/metacubex/mihomo => github.com/legiz-ru/Prizrak-Core v1.19.35-r1
 
